@@ -215,7 +215,7 @@ export default function CandlestickChart({
 
     // Add Donchian Channel lines
     if (donchianData.upper.length > 0) {
-      const upperLine = chart.addSeries(LineSeries, {
+      const upperLine = chart.addLineSeries({
         color: 'rgba(34, 197, 94, 0.6)',
         lineWidth: 1,
         priceLineVisible: false,
@@ -223,7 +223,7 @@ export default function CandlestickChart({
       });
       upperLine.setData(cleanData(donchianData.upper));
 
-      const lowerLine = chart.addSeries(LineSeries, {
+      const lowerLine = chart.addLineSeries({
         color: 'rgba(248, 113, 113, 0.6)',
         lineWidth: 1,
         priceLineVisible: false,
@@ -231,7 +231,7 @@ export default function CandlestickChart({
       });
       lowerLine.setData(cleanData(donchianData.lower));
 
-      const middleLine = chart.addSeries(LineSeries, {
+      const middleLine = chart.addLineSeries({
         color: 'rgba(156, 163, 175, 0.4)',
         lineWidth: 1,
         lineStyle: 2,

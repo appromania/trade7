@@ -191,7 +191,7 @@ export default function CandlestickChart({
     };
 
     // Add Candlestick Series - V5 API
-    const candleSeries = chart.addSeries(CandlestickSeries, {
+    const candleSeries = chart.addCandlestickSeries({
       upColor: '#22c55e',
       downColor: '#f87171',
       borderUpColor: '#22c55e',
@@ -204,7 +204,7 @@ export default function CandlestickChart({
     candleSeries.setData(cleanData(processedData.candles));
 
     // Add Volume Series - V5 API
-    const volumeSeries = chart.addSeries(HistogramSeries, {
+    const volumeSeries = chart.addHistogramSeries({
       priceFormat: { type: 'volume' },
       priceScaleId: 'volume',
     });

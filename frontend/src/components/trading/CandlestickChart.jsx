@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
-import { createChart, CrosshairMode, CandlestickSeries, HistogramSeries, LineSeries } from 'lightweight-charts';
+import { createChart, CrosshairMode } from 'lightweight-charts';
 
 export default function CandlestickChart({ 
   symbol, 

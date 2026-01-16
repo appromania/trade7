@@ -61,6 +61,23 @@ const webpackConfig = {
         ],
       };
 
+      // Fix webpack loader paths - remove absolute paths
+      if (webpackConfig.module && webpackConfig.module.rules) {
+        webpackConfig.module.rules.forEach((rule) => {
+          if (rule.oneOf) {
+            rule.oneOf.forEach((oneOfRule) => {
+              if (oneOfRule.loader && typeof oneOfRule.loader === 'string') {
+                // Convert absolute paths to module names
+                oneOfRule.loader = oneOfRule.loader.replace(/^.*node_modules\//, '');
+              }
+            });
+          }
+          if (rule.loader && typeof rule.loader === 'string') {
+            rule.loader = rule.loader.replace(/^.*node_modules\//, '');
+          }
+        });
+      }
+
       // Add health check plugin to webpack if enabled
       if (config.enableHealthCheck && healthPluginInstance) {
         webpackConfig.plugins.push(healthPluginInstance);
